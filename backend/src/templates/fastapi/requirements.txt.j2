@@ -1,0 +1,35 @@
+fastapi
+
+uvicorn
+
+pydantic
+
+jinja2
+
+{% if configuration.database == "PostgreSQL" %}
+
+sqlalchemy
+
+psycopg2-binary
+
+{% endif %}
+
+{% if configuration.authentication == "JWT" %}
+
+python-jose
+
+passlib[bcrypt]
+
+{% endif %}
+
+{% if configuration.cache == "Redis" %}
+
+redis
+
+{% endif %}
+
+{% if configuration.message_queue == "RabbitMQ" %}
+
+aio-pika
+
+{% endif %}

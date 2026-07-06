@@ -1,0 +1,23 @@
+# {{ project_name }}
+
+## Technology
+
+Backend
+
+{{ configuration.backend_framework }}
+
+Database
+
+{{ configuration.database }}
+
+Authentication
+
+{{ configuration.authentication }}
+
+## Modules
+
+{% for module in modules %}
+
+- {{ module.name }}
+
+{% endfor %}

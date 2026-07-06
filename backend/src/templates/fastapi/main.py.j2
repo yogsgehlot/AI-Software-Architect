@@ -1,0 +1,27 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="{{ project_name }}"
+)
+
+{% for module in modules %}
+
+from app.{{ module.name.lower() }}.router import router as {{ module.name.lower() }}_router
+
+app.include_router(
+    {{ module.name.lower() }}_router
+)
+
+{% endfor %}
+
+@app.get("/")
+
+def health():
+
+    return {
+
+        "project":"{{ project_name }}",
+
+        "status":"running"
+
+    }
