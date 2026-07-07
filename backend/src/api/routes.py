@@ -19,29 +19,48 @@ def analyze_requirement(request: RequirementRequest):
     agent = RequirementAgent()
     return agent.analyze(request.requirement)
 
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from src.database.database import get_db
+from src.services.project_service import ProjectService
+from src.services.job_service import JobService
+from src.workflows.architect_graph import graph
+
+
 @router.post("/generate-system")
 def generate_system(request: ArchitectRequest,db: Session = Depends(get_db)):
-    result = graph.invoke({"requirement": request.requirement,"architecture_revision_count": 0})
-    project = ProjectService.save_generation(db,request.requirement,result)
-    return {
-        "success": True,
-        "project_id": project.id,
-        "project_name": project.name,
-        "status": project.generation_status,
-        "requirement_analysis": result.get("requirement_analysis"),
-        "architecture": result.get("architecture_design"),
-        "database": result.get("database_design"),
-        "api_contracts": result.get("api_design"),
-        "engineering_plan": result.get("engineering_plan"),
-        "roadmap": result.get("roadmap_design"),
-        "cost_estimation": result.get("cost_estimation"),
-        "diagram": result.get("diagram_path"),
-        "report": result.get("report"),
-        "downloads": {
-            "project": result.get("generated_project_path"),
-            "zip": result.get("generated_zip_path")
+    job = JobService.start(db)
+    try:
+        JobService.update(db=db,job=job,progress=5,step="Initializing AI Workflow")
+        result = graph.invoke({"requirement": request.requirement,"architecture_revision_count": 0})
+        JobService.update(db=db,job=job,progress=90,step="Saving Generated Project")
+        project = ProjectService.save_generation(db,request.requirement,result)
+        job.project_id = project.id
+        db.commit()
+        db.refresh(job)
+        JobService.complete(db,job)
+        return {
+            "success": True,
+            "job_id": job.id,
+            "project_id": project.id,
+            "project_name": project.name,
+            "generation_status": project.generation_status,
+            "requirement_analysis": result.get("requirement_analysis"),
+            "architecture": result.get("architecture_design"),
+            "database": result.get("database_design"),
+            "api_contracts": result.get("api_design"),
+            "engineering_plan": result.get("engineering_plan"),
+            "roadmap": result.get("roadmap_design"),
+            "cost_estimation": result.get("cost_estimation"),
+            "diagram": result.get("diagram_path"),
+            "report": result.get("report"),
+            "downloads": {"project": result.get("generated_project_path"),"zip": result.get("generated_zip_path")
+            }
         }
-    }
+    except Exception as e:
+        JobService.fail(db,job,str(e))
+        raise HTTPException(status_code=500,detail=str(e))
 
 @router.post("/generate-report")
 def generate_report(request: ArchitectRequest):

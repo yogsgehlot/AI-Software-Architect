@@ -31,6 +31,8 @@ class Project(Base):
     version = Column(Integer,default=1)
     is_active = Column(Boolean,default=True)
     owner = relationship("User",back_populates="projects")
+    conversations = relationship("Conversation",backref="project",cascade="all, delete-orphan")
+    generation_jobs = relationship("GenerationJob",backref="project",cascade="all, delete-orphan")
     created_at = Column(DateTime,default=datetime.utcnow)
     updated_at = Column(DateTime,default=datetime.utcnow,onupdate=datetime.utcnow)
     
@@ -46,3 +48,38 @@ class User(Base):
     created_at = Column(DateTime,default=datetime.utcnow)
     updated_at = Column(DateTime,default=datetime.utcnow,onupdate=datetime.utcnow)
     projects = relationship("Project",back_populates="owner")
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    id = Column(Integer,primary_key=True,index=True)
+    project_id = Column(Integer,ForeignKey("projects.id"),nullable=False)
+    title = Column(String(255),default="New Conversation")
+    created_at = Column(DateTime,default=datetime.utcnow)
+    updated_at = Column(DateTime,default=datetime.utcnow,onupdate=datetime.utcnow)
+    messages = relationship("Message",back_populates="conversation",cascade="all, delete-orphan")
+    summary = Column(Text,nullable=True)
+    summary_updated_at = Column(DateTime,nullable=True)
+    
+class Message(Base):
+    __tablename__ = "messages"
+    id = Column(Integer,primary_key=True,index=True)
+    conversation_id = Column(Integer,ForeignKey("conversations.id"),nullable=False)
+    role = Column(String(20),nullable=False)
+    content = Column(Text,nullable=False)
+    # token_count = Column(Integer, nullable=True)
+    # response_time_ms = Column(Integer, nullable=True)
+    # model_name = Column(String(100), nullable=True)
+    # metadata = Column(JSON, nullable=True)
+    created_at = Column(DateTime,default=datetime.utcnow)
+    conversation = relationship("Conversation",back_populates="messages")
+
+class GenerationJob(Base):
+    __tablename__ = "generation_jobs"
+    id = Column(Integer,primary_key=True,index=True)
+    project_id = Column(Integer,ForeignKey("projects.id"),nullable=True)
+    status = Column(String(50),default="PENDING")
+    current_step = Column(String(255),nullable=True)
+    progress = Column(Integer,default=0)
+    started_at = Column(DateTime,default=datetime.utcnow)
+    completed_at = Column(DateTime,nullable=True)
+    error = Column(Text,nullable=True)

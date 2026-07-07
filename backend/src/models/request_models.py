@@ -17,3 +17,6 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+    
+class MessageRequest(BaseModel):
+    content: str

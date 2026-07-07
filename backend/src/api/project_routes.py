@@ -6,6 +6,7 @@ from src.models.request_models import (UpdateProjectRequest)
 from src.database.models import (Project)
 from fastapi import Query
 from fastapi.responses import FileResponse
+from src.api.auth_dependency import get_current_user
 
 router = APIRouter(prefix="/projects",tags=["Projects"])
 

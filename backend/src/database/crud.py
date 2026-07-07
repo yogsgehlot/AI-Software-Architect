@@ -2,7 +2,23 @@ from sqlalchemy.orm import Session
 from src.database.models import Project
 from src.database.models import User
 from sqlalchemy import desc
+from src.database.models import (Conversation,Message)
 
+class ConversationCRUD:
+
+    @staticmethod
+    def create(
+        db: Session,
+        conversation: Conversation
+    ):
+
+        db.add(conversation)
+
+        db.commit()
+
+        db.refresh(conversation)
+
+        return conversation
 class ProjectCRUD:
     @staticmethod
     def create(db: Session,project: Project):
@@ -81,3 +97,101 @@ class UserCRUD:
     @staticmethod
     def get_by_id(db,user_id):
         return (db.query(User).filter(User.id == user_id).first())
+    
+class ConversationCRUD:
+    @staticmethod
+    def create(db: Session,conversation: Conversation):
+        db.add(conversation)
+        db.commit()
+        db.refresh(conversation)
+        return conversation
+    
+    @staticmethod
+    def get_by_id(db: Session,conversation_id: int):
+        return (db.query(Conversation).filter(Conversation.id == conversation_id).first())
+    
+    @staticmethod
+    def get_project_conversations(db: Session,project_id: int):
+        return (db.query(Conversation).filter(Conversation.project_id == project_id).order_by(Conversation.created_at.desc()).all())
+    
+    @staticmethod
+    def delete(db: Session,conversation_id: int):
+        conversation = (db.query(Conversation).filter(Conversation.id == conversation_id).first())
+        if conversation:
+            db.delete(conversation)
+            db.commit()
+
+        return conversation
+    
+class MessageCRUD:
+    @staticmethod
+    def create(db: Session,message: Message):
+        db.add(message)
+        db.commit()
+        db.refresh(message)
+
+        return message
+    
+    @staticmethod
+    def get_conversation_messages(db: Session,conversation_id: int):
+        return (db.query(Message).filter(Message.conversation_id == conversation_id).order_by(Message.created_at.asc()).all())
+    
+    @staticmethod
+    def delete(db: Session,message_id: int):
+        message = (db.query(Message).filter(Message.id == message_id).first())
+
+        if message:
+            db.delete(message)
+            db.commit()
+
+        return message
+
+class GenerationJobCRUD:
+    @staticmethod
+    def create(db,job):
+        db.add(job)
+        db.commit()
+        db.refresh(job)
+        return job
+    
+    @staticmethod
+    def update_progress(db,job,progress,step,status=None):
+        job.progress = progress
+        job.current_step = step
+        if status:
+            job.status = status
+
+        db.commit()
+        db.refresh(job)
+        return job
+    
+    @staticmethod
+    def complete(db,job):
+        job.progress = 100
+        job.status = "COMPLETED"
+        job.completed_at = datetime.utcnow()
+        db.commit()
+        return job
+
+    @staticmethod
+    def failed(db,job,error):
+        job.status = "FAILED"
+        job.error = error
+        job.completed_at = datetime.utcnow()
+        db.commit()
+    
+    @staticmethod
+    def get_by_id(db,job_id):
+        return (db.query(GenerationJob).filter(GenerationJob.id == job_id).first())
+    
+    @staticmethod
+    def get_all(db):
+        return (db.query(GenerationJob).order_by(GenerationJob.started_at.desc()).all())
+    
+    @staticmethod
+    def delete(db,job_id):
+        job = (db.query(GenerationJob).filter(GenerationJob.id == job_id).first())
+        if job:
+            db.delete(job)
+            db.commit()
+        return job

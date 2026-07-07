@@ -35,4 +35,4 @@ class ArchitectState(TypedDict):
     generated_project: CodeGenerationBlueprint
     generated_project_path: str
     generated_zip_path: str
-    generation_result: GenerationResult
+    generation_result: GenerationResult 
