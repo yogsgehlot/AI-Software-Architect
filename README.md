@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Software Architect - Backend
 
 > Enterprise AI-Powered Software Architecture Generator built with FastAPI, LangGraph, Gemini, RAG, FAISS and Jinja2.
@@ -706,3 +707,6 @@ Developed as an Enterprise AI Software Architecture Platform using
 - Jinja2
 - SQLAlchemy
 - Python
+=======
+ 
+>>>>>>> d0df8c746f61abd27b22e06d376381e5aae58dd7
