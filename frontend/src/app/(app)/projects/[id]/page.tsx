@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useProject } from "@/features/projects/hooks/useProject";
+import { useProject } from "@/features/projects/hooks/useProjects";
 import ProjectHeader from "@/features/projects/components/ProjectHeader";
 import ProjectTabs from "@/features/projects/components/ProjectTabs";
 

@@ -3,7 +3,7 @@ from src.database.models import Project
 from src.database.models import User
 from sqlalchemy import desc
 from src.database.models import (Conversation,Message)
-
+import datetime
 class ConversationCRUD:
 
     @staticmethod

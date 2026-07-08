@@ -1,27 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getConversation, sendMessage, } from "../services/conversation.service";
+import { getConversation, sendMessage } from "@/services/conversation.service";
 
-export function useConversation(id: number) {
+export function useConversation(conversationId: number) {
     const [conversation, setConversation] = useState<any>();
     const [loading, setLoading] = useState(true);
+    const [sending, setSending] = useState(false);
 
     useEffect(() => {
-        if (!id) return;
-        loadConversation();
-    }, [id]);
+        if (conversationId) {
+            loadConversation();
+        }
+    }, [conversationId]);
 
     async function loadConversation() {
-        const data = await getConversation(id);
-        setConversation(data);
+        const result = await getConversation(conversationId);
+        setConversation(result);
         setLoading(false);
     }
 
     async function send(text: string) {
-        await sendMessage(id, text);
+        setSending(true);
+        await sendMessage(conversationId, text);
         await loadConversation();
+        setSending(false);
     }
 
-    return { conversation, loading, send, };
+    return {
+        conversation,
+        loading,
+        sending,
+        send
+    };
 }

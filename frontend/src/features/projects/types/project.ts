@@ -1,15 +1,15 @@
 export interface Project {
     id: number;
-    project_name: string;
+    name: string;
     requirement: string;
-
-    architecture: unknown;
-    database: unknown;
-    api_contracts: unknown;
-    roadmap: unknown;
-    engineering_plan: unknown;
-    report: string;
-    diagram: string;
-
     generation_status: string;
+    created_at: string;
+    updated_at: string;
+    architecture_design: any;
+    database_design: any;
+    api_design: any;
+    engineering_plan: any;
+    roadmap_design: any;
+    report: string;
+    diagram_path: string;
 }
