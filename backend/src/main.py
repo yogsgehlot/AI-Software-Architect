@@ -10,6 +10,7 @@ from src.api.job_routes import (router as job_router)
 from fastapi import HTTPException
 from fastapi.exceptions import (RequestValidationError)
 from src.core.exception_handler import (http_exception_handler,validation_exception_handler,global_exception_handler)
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="AI Software Architect API",
@@ -18,6 +19,18 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc"
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.add_exception_handler(HTTPException,http_exception_handler)
 app.add_exception_handler(RequestValidationError,validation_exception_handler)
 app.add_exception_handler(Exception,global_exception_handler)

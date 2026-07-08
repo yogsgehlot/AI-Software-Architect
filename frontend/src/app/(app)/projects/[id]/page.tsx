@@ -1,0 +1,33 @@
+"use client";
+
+import { useParams } from "next/navigation";
+import { useProject } from "@/features/projects/hooks/useProject";
+import ProjectHeader from "@/features/projects/components/ProjectHeader";
+import ProjectTabs from "@/features/projects/components/ProjectTabs";
+
+export default function ProjectPage() {
+    const params = useParams();
+    const id = Number(params.id);
+    const { project, loading, } = useProject(id);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    if (!project) {
+        return <div>Project not found.</div>;
+    }
+
+    return (
+        <div className="space-y-8">
+
+            <ProjectHeader
+                name={project.project_name}
+                status={project.generation_status}
+            />
+
+            <ProjectTabs project={project} />
+
+        </div>
+    );
+}
