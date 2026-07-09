@@ -1,13 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import DownloadGrid from "@/features/downloads/components/DownloadGrid";
 
-export default function DownloadsTab() {
+export default function DownloadsTab({ project }: { project: any }) {
     return (
-        <div className="flex flex-wrap gap-4">
-            <Button> <Download className="mr-2 h-4 w-4" /> Download ZIP </Button>
-            <Button variant="outline">Download PDF</Button>
-            <Button variant="outline">Download DOCX</Button>
-            <Button variant="outline">Download Markdown</Button>
-        </div>
-    );
+        <DownloadGrid projectId={project.id} />
+    )
 }

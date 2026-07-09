@@ -3,7 +3,7 @@ from src.database.models import Project
 from src.database.models import User
 from sqlalchemy import desc
 from src.database.models import (Conversation,Message)
-import datetime
+from datetime import datetime, UTC
 class ConversationCRUD:
 
     @staticmethod
@@ -169,7 +169,7 @@ class GenerationJobCRUD:
     def complete(db,job):
         job.progress = 100
         job.status = "COMPLETED"
-        job.completed_at = datetime.utcnow()
+        job.completed_at = datetime.now(UTC)
         db.commit()
         return job
 
@@ -177,7 +177,7 @@ class GenerationJobCRUD:
     def failed(db,job,error):
         job.status = "FAILED"
         job.error = error
-        job.completed_at = datetime.utcnow()
+        job.completed_at = datetime.now(UTC)
         db.commit()
     
     @staticmethod

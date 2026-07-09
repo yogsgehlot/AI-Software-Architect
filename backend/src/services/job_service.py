@@ -13,10 +13,12 @@ class JobService:
 
     @staticmethod
     def complete(db,job):
+        print(f"Completing job {job.id} with status {job.status}")
         return GenerationJobCRUD.complete(db,job)
 
     @staticmethod
     def fail(db,job,error):
+        print(f"Failing job {job.id} with error: {error}")
         return GenerationJobCRUD.failed(db,job,error)
     
     @staticmethod

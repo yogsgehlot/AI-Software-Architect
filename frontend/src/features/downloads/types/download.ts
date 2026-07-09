@@ -1,5 +1,5 @@
-export interface DownloadItem {
-    title: string;
-    type: string;
-    url: string;
+export interface DownloadItem{
+    title:string;
+    icon:string;
+    endpoint:string;
 }

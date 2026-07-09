@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useProject } from "@/features/projects/hooks/useProjects";
 import ProjectHeader from "@/features/projects/components/ProjectHeader";
 import ProjectTabs from "@/features/projects/components/ProjectTabs";
+import ProjectSkeleton from "@/components/skeletons/ProjectSkeleton";
 
 export default function ProjectPage() {
     const params = useParams();
@@ -11,7 +12,7 @@ export default function ProjectPage() {
     const { project, loading, } = useProject(id);
 
     if (loading) {
-        return <div>Loading...</div>;
+        return <div><ProjectSkeleton/></div>;
     }
 
     if (!project) {
