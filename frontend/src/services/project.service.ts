@@ -4,16 +4,25 @@ import { ENDPOINTS } from "@/lib/endpoints";
 export async function generateProject(requirement: string) {
     const response = await api.post(
         ENDPOINTS.PROJECTS.GENERATE,
-        { requirement }
+        {
+            requirement
+        }
     );
 
     return response.data;
 }
 
-export async function getProjects() {
+export async function getProjects(page = 1, search = "") {
     const response = await api.get(
-        ENDPOINTS.PROJECTS.LIST
+        ENDPOINTS.PROJECTS.LIST,
+        {
+            params: {
+                page,
+                search
+            }
+        }
     );
+
     return response.data;
 }
 
@@ -21,5 +30,5 @@ export async function getProject(id: number) {
     const response = await api.get(
         ENDPOINTS.PROJECTS.DETAILS(id)
     );
-    return response.data;
+    return response.data.project;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useProject } from "@/features/projects/hooks/useProjects";
+import { useProject } from "@/features/projects/hooks/useProject";
 import ProjectHeader from "@/features/projects/components/ProjectHeader";
 import ProjectTabs from "@/features/projects/components/ProjectTabs";
 import ProjectSkeleton from "@/components/skeletons/ProjectSkeleton";
@@ -12,7 +12,7 @@ export default function ProjectPage() {
     const { project, loading, } = useProject(id);
 
     if (loading) {
-        return <div><ProjectSkeleton/></div>;
+        return <div><ProjectSkeleton /></div>;
     }
 
     if (!project) {
@@ -23,7 +23,7 @@ export default function ProjectPage() {
         <div className="space-y-8">
 
             <ProjectHeader
-                name={project.project_name}
+                name={project.name}
                 status={project.generation_status}
             />
 

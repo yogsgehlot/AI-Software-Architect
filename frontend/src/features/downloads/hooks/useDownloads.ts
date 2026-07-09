@@ -13,23 +13,13 @@ export function useDownloads(projectId: number) {
     }
 
     function downloadDocx() {
-        downloadFile(`/projects/${projectId}/docx`, "report.docx");
-    }
-
-    function downloadMarkdown() {
-        downloadFile(`/projects/${projectId}/markdown`, "report.md");
-    }
-
-    function downloadJson() {
-        downloadFile(`/projects/${projectId}/json`, "blueprint.json");
+        downloadFile(ENDPOINTS.DOWNLOADS.DOCX(projectId), "report.docx");
     }
 
     return {
         downloadZip,
         downloadPdf,
-        downloadDocx,
-        downloadMarkdown,
-        downloadJson
+        downloadDocx
     };
 
 }

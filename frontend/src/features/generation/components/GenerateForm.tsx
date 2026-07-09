@@ -16,7 +16,18 @@ export default function GenerateForm() {
                 value={requirement}
                 onChange={(e) => setRequirement(e.target.value)}
                 className="min-h-[300px]"
-                placeholder="Describe your software project..."
+                placeholder={`Example:
+                            Build an AI-powered Hospital Management System.
+                            Requirements:
+                            - Patient Management
+                            - Doctor Dashboard
+                            - Appointment Booking
+                            - JWT Authentication
+                            - PostgreSQL
+                            - Redis
+                            - Docker
+                            - Flutter Mobile App
+                            `}
             />
             <GenerationError message={error} />
             {
@@ -25,7 +36,9 @@ export default function GenerateForm() {
             }
 
             <div className="flex justify-end">
-                <Button disabled={loading} onClick={() => generate(requirement)}>Generate Architecture</Button>
+                <Button disabled={loading || requirement.trim().length === 0} onClick={() => generate(requirement)}>
+                    Generate Architecture
+                </Button>
             </div>
         </div>
     )

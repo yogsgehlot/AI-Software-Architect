@@ -2,33 +2,43 @@
 
 import { useEffect, useState } from "react";
 import { getProjects } from "@/services/project.service";
+import { Project } from "../types/project";
 
 export function useProjects() {
-    const [projects, setProjects] = useState<any[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
+    const [page, setPage] = useState(1);
+    const [total, setTotal] = useState(0);
+    async function loadProjects() {
+        try {
+            setLoading(true);
+            const result = await getProjects();
+            setProjects(result.projects ?? []);
+            setTotal(result.total ?? 0);
+        }
+
+        finally {
+            setLoading(false);
+
+        }
+    }
 
     useEffect(() => {
         loadProjects();
     }, []);
 
-    async function loadProjects() {
-        try {
-            const result = await getProjects();
-            setProjects(result);
-        }
+    const filteredProjects = projects.filter((project) =>
+        project.name.toLowerCase().includes(search.toLowerCase())
+    );
 
-        finally {
-            setLoading(false);
-        }
-
-    }
-
-    const filteredProjects = Array.isArray(projects) ? projects.filter((project: any) => project.name?.toLowerCase().includes(search.toLowerCase())) : [];
     return {
         projects: filteredProjects,
         loading,
         search,
-        setSearch
+        setSearch,
+        page,
+        total,
+        reload: loadProjects
     };
 }

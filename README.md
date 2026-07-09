@@ -1,256 +1,92 @@
-<<<<<<< HEAD
-# AI Software Architect - Backend
+# 🏗️ AI Software Architect
 
-> Enterprise AI-Powered Software Architecture Generator built with FastAPI, LangGraph, Gemini, RAG, FAISS and Jinja2.
+> AI-powered Software Architecture Generation Platform built with **FastAPI**, **LangGraph**, **Google Gemini**, **RAG**, **FAISS**, and **Next.js**.
 
-The AI Software Architect backend is an intelligent multi-agent system that analyzes software requirements and automatically generates production-ready software architecture, database design, API contracts, engineering plans, reports, diagrams, and starter projects.
+---
+
+# Project Status
+
+**Status:** ⏸️ Development Paused
+
+This project has been **temporarily postponed** due to a change in priorities and project commitments.
+
+The core backend architecture and AI workflow have been completed, while frontend integration is partially completed. Development may continue in the future.
+
+---
+
+# Overview
+
+AI Software Architect is an intelligent platform that transforms natural language software requirements into complete software architecture documentation.
+
+The system uses multiple AI agents coordinated through LangGraph to analyze requirements, design scalable architectures, generate database schemas, API contracts, engineering plans, reports, diagrams, and starter project templates.
+
+Unlike a simple prompt-based generator, this platform follows a structured multi-agent workflow similar to how experienced software architects design enterprise systems.
 
 ---
 
 # Features
 
-## AI Requirement Analysis
+## Authentication
 
-- Requirement understanding
-- Functional & Non-functional requirement extraction
-- Business objective identification
-- Clarification generation
-- Risk identification
-
----
-
-## Multi-Agent Architecture
-
-The system uses specialized AI agents for every stage.
-
-- Requirement Agent
-- Architecture Comparison Agent
-- Architecture Agent
-- Database Agent
-- API Contract Agent
-- Roadmap Agent
-- Engineering Plan Agent
-- Cost Estimation Agent
-- Diagram Agent
-- Report Agent
-- Code Generation Agent
-- Conversation Agent
+- JWT Authentication
+- User Registration
+- Login
+- Protected APIs
 
 ---
 
-## Architecture Generation
+## AI Architecture Generation
 
-Automatically generates
-
-- High-Level Architecture
-- Low-Level Design
-- Component Diagram
-- Service Communication
-- Deployment Architecture
-- Technology Stack Recommendation
-- Scalability Design
-- Security Architecture
-
----
-
-## Database Design
-
-Supports generation of
-
-- Database Schema
-- Entity Relationships
-- Tables
-- Primary Keys
-- Foreign Keys
-- Index Recommendations
-- Normalization
-- Database Best Practices
-
----
-
-## API Contract Generation
-
-Automatically generates
-
-- REST APIs
-- Request Models
-- Response Models
-- HTTP Methods
-- Status Codes
-- Validation Rules
-- Authentication Requirements
-
----
-
-## Engineering Plan
-
-Generates
-
-- Sprint Planning
-- Team Structure
-- Development Timeline
-- Risk Analysis
-- Dependencies
-- Deliverables
-
----
-
-## Cost Estimation
-
-Generates
-
-- Development Cost
-- Infrastructure Cost
-- Team Estimation
-- Timeline Estimation
-
----
-
-## Architecture Review
-
-Includes
-
+- Requirement Analysis
+- Architecture Design
+- Database Design
+- API Contract Generation
+- Engineering Planning
+- Roadmap Generation
+- Cost Estimation
+- Architecture Comparison
 - Security Review
 - Performance Review
-- Cost Review
-- Final Review
-
----
-
-## Retrieval Augmented Generation (RAG)
-
-Knowledge base powered using
-
-- Markdown Documents
-- Sentence Transformers
-- FAISS Vector Search
-
-Supports
-
-- Semantic Search
-- Context Retrieval
-- Architecture Knowledge
-- Best Practices
+- Final Architecture Review
 
 ---
 
 ## AI Conversation
 
-Supports persistent conversations
-
-- Chat with generated architecture
-- Architecture modifications
-- AI Memory
-- Conversation History
-- RAG-enhanced responses
+- Project-specific conversations
+- Persistent conversation history
+- RAG-based context retrieval
+- Architecture discussion
+- Follow-up questions
 
 ---
 
-## Memory Management
+## Knowledge Base
 
-- Conversation Summary
-- Last Message Window
-- Long Conversation Support
-- Context Optimization
+- Markdown knowledge repository
+- FAISS Vector Database
+- Semantic Search
+- Context Retrieval
 
 ---
 
 ## Code Generation
 
-Generates
-
-- AI Blueprint
-- Starter Project Structure
-- Framework Templates
-- Downloadable Source Code
-
-Supported Frameworks
-
-- FastAPI
-- (Extensible for Next.js, Flutter, Laravel, Spring Boot)
-
----
-
-## Template Engine
-
-Built using
-
-- Jinja2
-
-Supports
-
-- Template Registry
-- Dynamic File Generation
-- Framework Templates
-
----
-
-## Export Service
-
-Exports
-
-- Markdown
-- JSON
-- PDF
-- DOCX
-- ZIP
-
----
-
-## Authentication
-
-JWT Authentication
-
-Supports
-
-- Register
-- Login
-- Current User
-- Protected APIs
+- Template-based project generation
+- Framework registry
+- Export generated project
+- Markdown Export
+- JSON Export
+- ZIP Export
 
 ---
 
 ## Project Management
 
-Supports
-
-- Save Generated Projects
 - Project History
+- CRUD Operations
+- Download Reports
 - Download Generated Projects
-- Project CRUD
-
----
-
-## Job Management
-
-Generation Tracking
-
-- Pending
-- Running
-- Completed
-- Failed
-
-Supports Progress Tracking
-
----
-
-## Error Handling
-
-- Global Exception Handler
-- Validation Handler
-- HTTP Exception Handler
-
----
-
-## Logging
-
-Centralized Logging
-
-Supports
-
-- Request Logs
-- Error Logs
-- Generation Logs
 
 ---
 
@@ -258,331 +94,277 @@ Supports
 
 ## Backend
 
-- Python 3.12+
+- Python 3.12
 - FastAPI
-- Uvicorn
+- SQLAlchemy
+- SQLite / PostgreSQL
+- LangGraph
+- LangChain
+- Google Gemini
+- FAISS
+- Pydantic
 
 ---
 
-## AI
+## Frontend
+
+- Next.js 15
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Axios
+
+---
+
+## AI Stack
 
 - Google Gemini
-- LangChain
 - LangGraph
-
----
-
-## Vector Search
-
+- LangChain
 - FAISS
-- Sentence Transformers
+- RAG
+- Multi-Agent Workflow
 
-Model
+---
+
+# System Architecture
 
 ```
-all-MiniLM-L6-v2
+                 User
+                   │
+                   ▼
+            Next.js Frontend
+                   │
+                   ▼
+             FastAPI Backend
+                   │
+        ┌──────────┼───────────┐
+        │          │           │
+        ▼          ▼           ▼
+   LangGraph     Database    RAG Engine
+        │          │           │
+        ▼          ▼           ▼
+ Multiple AI    SQLAlchemy    FAISS
+    Agents                     │
+        │                      ▼
+        └────────► Gemini ◄────┘
 ```
 
 ---
 
-## Database
+# AI Workflow Pipeline
 
-- SQLite (Development)
+```
+Requirement
 
-Designed to support
+        │
 
-- PostgreSQL
-- MySQL
+        ▼
+
+Requirement Analysis
+
+        │
+
+        ▼
+
+Architecture Design
+
+        │
+
+        ▼
+
+Database Design
+
+        │
+
+        ▼
+
+API Generation
+
+        │
+
+        ▼
+
+Engineering Plan
+
+        │
+
+        ▼
+
+Roadmap
+
+        │
+
+        ▼
+
+Cost Estimation
+
+        │
+
+        ▼
+
+Architecture Reviews
+
+        │
+
+        ▼
+
+Report Generation
+
+        │
+
+        ▼
+
+Project Generator
+
+        │
+
+        ▼
+
+Downloads
+```
 
 ---
 
-## ORM
-
-- SQLAlchemy
-
----
-
-## Template Engine
-
-- Jinja2
-
----
-
-## Authentication
-
-- JWT
-- Passlib
-- Python-Jose
-
----
-
-## Document Generation
-
-- python-docx
-- reportlab
-
----
-
-## Folder Structure
+# Backend Structure
 
 ```
 backend/
 
 src/
-
-├── agents/
+│
 ├── api/
-├── config/
-├── core/
+├── agents/
 ├── database/
-├── models/
-├── prompts/
-├── rag/
+│   ├── models.py
+│   ├── crud.py
+│   └── database.py
+│
 ├── services/
+├── prompts/
+├── graph/
+├── models/
 ├── templates/
-├── workflows/
-
-knowledge/
-
-exports/
-
-tests/
-
-requirements.txt
-
-README.md
-
-.env.example
+├── exports/
+├── knowledge/
+├── vectorstore/
+└── main.py
 ```
 
 ---
 
-# AI Workflow
+# Frontend Structure
 
 ```
-Requirement
+frontend/
 
-↓
+src/
 
-Requirement Analysis
-
-↓
-
-Architecture Comparison
-
-↓
-
-Architecture Generation
-
-↓
-
-Database Design
-
-↓
-
-API Contract Generation
-
-↓
-
-Roadmap
-
-↓
-
-Engineering Plan
-
-↓
-
-Cost Estimation
-
-↓
-
-Architecture Reviews
-
-↓
-
-Diagram Generation
-
-↓
-
-Report Generation
-
-↓
-
-Code Generation Blueprint
-
-↓
-
-Project Generation
-
-↓
-
-ZIP Export
+├── app/
+├── components/
+├── features/
+│
+├── generation/
+├── projects/
+├── conversation/
+├── dashboard/
+├── downloads/
+├── jobs/
+│
+├── hooks/
+├── lib/
+├── services/
+├── providers/
+├── store/
+└── types/
 ```
 
 ---
 
-# Conversation Workflow
+# Completed Modules
 
-```
-User
+## Backend
 
-↓
-
-Conversation
-
-↓
-
-Conversation Memory
-
-↓
-
-RAG Retrieval
-
-↓
-
-Gemini
-
-↓
-
-AI Response
-
-↓
-
-Store Conversation
-
-↓
-
-Summary Update
-```
+- Authentication
+- Project CRUD
+- Conversation APIs
+- LangGraph Workflow
+- Multi-Agent System
+- Knowledge Base
+- RAG
+- FAISS
+- Export Service
+- Project Generator
+- Template Engine
+- Security Layer
 
 ---
 
-# RAG Workflow
+## Frontend
 
-```
-Knowledge Base
-
-↓
-
-Markdown Files
-
-↓
-
-Embeddings
-
-↓
-
-FAISS
-
-↓
-
-Retriever
-
-↓
-
-Relevant Context
-
-↓
-
-LLM
-```
+- Authentication Screens
+- Dashboard UI
+- Generate Page
+- Project Module UI
+- Conversation UI
+- Downloads UI
+- Jobs UI
+- Shared Components
+- Theme Support
 
 ---
 
-# Project Generation Workflow
+# Current Progress
 
-```
-Blueprint
-
-↓
-
-Template Registry
-
-↓
-
-Template Engine
-
-↓
-
-Framework Templates
-
-↓
-
-Generated Project
-
-↓
-
-ZIP Export
-```
+| Module | Status |
+|----------|---------|
+| Backend | ✅ ~98% |
+| AI Workflow | ✅ Complete |
+| Authentication | ✅ Complete |
+| RAG | ✅ Complete |
+| Code Generation | ✅ Complete |
+| Frontend UI | 🟡 ~60% |
+| API Integration | 🟡 Partial |
+| Deployment | ❌ Pending |
 
 ---
 
-# Installation
+# Remaining Work
 
-Clone repository
+- Complete frontend API integration
+- Project Details rendering
+- Dashboard statistics
+- Download integration
+- Conversation improvements
+- React Query integration
+- Docker Compose
+- Deployment
+- CI/CD Pipeline
+- Production testing
+
+---
+
+# Local Setup
+
+## Backend
 
 ```bash
-git clone https://github.com/your-username/ai-software-architect.git
-
 cd backend
-```
 
----
-
-Create virtual environment
-
-```bash
 python -m venv venv
-```
 
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Linux / Mac
-
-```bash
 source venv/bin/activate
-```
 
----
-
-Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
 
----
-
-Create environment file
-
-```bash
-cp .env.example .env
-```
-
-Configure
-
-```env
-GOOGLE_API_KEY=YOUR_API_KEY
-
-DATABASE_URL=sqlite:///database.db
-
-JWT_SECRET=YOUR_SECRET
-
-JWT_ALGORITHM=HS256
-
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-```
-
----
-
-Run application
-
-```bash
 uvicorn src.main:app --reload
+```
+
+Backend runs at
+
+```
+http://localhost:8000
 ```
 
 Swagger
@@ -591,122 +373,80 @@ Swagger
 http://localhost:8000/docs
 ```
 
-ReDoc
-
-```
-http://localhost:8000/redoc
-```
-
 ---
 
-# API Modules
-
-Authentication
-
-```
-/auth/*
-```
-
-Project
-
-```
-/projects/*
-```
-
-Generation
-
-```
-/generate-system
-```
-
-Conversation
-
-```
-/conversations/*
-```
-
-Jobs
-
-```
-/jobs/*
-```
-
-Downloads
-
-```
-/download/*
-```
-
----
-
-# Generated Outputs
-
-The backend generates
-
-- Architecture Design
-- Database Design
-- API Contracts
-- Engineering Plan
-- Roadmap
-- Cost Estimation
-- Architecture Diagram
-- PDF Report
-- DOCX Report
-- Markdown Report
-- JSON Blueprint
-- Starter Project
-- ZIP Package
-
----
-
-# Testing
-
-Run
+## Frontend
 
 ```bash
-pytest
+cd frontend
+
+npm install
+
+npm run dev
 ```
 
-Coverage
+Frontend runs at
 
-```bash
-pytest --cov=src
 ```
+http://localhost:3000
+```
+
+---
+
+# Environment Variables
+
+Backend
+
+```
+DATABASE_URL=
+
+GOOGLE_API_KEY=
+
+SECRET_KEY=
+```
+
+Frontend
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+---
+
+# Project Highlights
+
+- Multi-Agent AI Workflow
+- AI Software Architecture Generator
+- RAG-powered Conversations
+- LangGraph State Machine
+- Template-based Code Generation
+- Enterprise Backend Architecture
+- Modular Frontend Structure
+
+---
+
+# Why Development Was Paused
+
+The project has been temporarily paused due to shifting priorities and ongoing commitments to other AI and software engineering projects.
+
+The backend architecture, AI workflow, and project foundation are largely complete. The remaining work primarily involves frontend integration, testing, deployment, and production polishing.
+
+Development is expected to resume in the future when priorities allow.
 
 ---
 
 # Future Roadmap
 
-- PostgreSQL Support
-- Redis Caching
-- Celery Background Workers
-- Streaming Responses
-- Multi-LLM Support
+- Complete frontend integration
+- Streaming AI responses
+- Analytics Dashboard
 - Docker Deployment
-- Kubernetes Deployment
-- Multi-Tenant Support
-- Next.js Frontend
-- Flutter Mobile Application
+- Cloud Deployment
+- GitHub Actions
+- Production Release
 
 ---
 
 # License
 
-MIT License
-
----
-
-# Author
-
-Developed as an Enterprise AI Software Architecture Platform using
-
-- FastAPI
-- LangGraph
-- Gemini
-- FAISS
-- Jinja2
-- SQLAlchemy
-- Python
-=======
- 
->>>>>>> d0df8c746f61abd27b22e06d376381e5aae58dd7
+This project is intended for educational, research, and portfolio purposes.
