@@ -33,4 +33,10 @@ class UserService:
             raise HTTPException(status_code=401,detail="Invalid email or password.")
 
         access_token = JWTService.create_access_token(user.id,user.email)
-        return {"user": user,"access_token": access_token,"token_type": "Bearer"}
+        refresh_token = JWTService.create_refresh_token(user.id,user.email)
+        return {
+            "user": user,
+            "access_token": access_token,
+            "refresh_token": refresh_token,
+            "token_type": "Bearer"
+        }

@@ -21,9 +21,13 @@ class DiagramService:
 
             nodes = []
 
-            for service in architecture[
-                "services"
-            ]:
+            # Handle both dict and Pydantic object
+            if isinstance(architecture, dict):
+                services = architecture.get("services", [])
+            else:
+                services = getattr(architecture, "services", [])
+
+            for service in services:
 
                 node = Blank(
                     service

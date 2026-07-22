@@ -18,7 +18,9 @@ class ProjectGenerator:
         framework = (blueprint.configuration.backend_framework)
         framework_definition = (TemplateRegistry.get_framework(framework))
         if framework_definition is None:
-            raise Exception(f"{framework} is not supported.")
+            print(f"Warning: framework '{framework}' is not supported. Falling back to 'FastAPI'.")
+            framework = "FastAPI"
+            framework_definition = TemplateRegistry.get_framework(framework)
         self._generate_framework_files(blueprint,project_path,framework_definition)
         return project_path
     

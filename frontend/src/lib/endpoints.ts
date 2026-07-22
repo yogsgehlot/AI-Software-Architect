@@ -7,17 +7,18 @@ export const ENDPOINTS = {
 
     PROJECTS: {
         LIST: "/projects",
+        STATS: "/projects/stats",
         DETAILS: (id: number) => `/projects/${id}`,
         GENERATE: "/generate-system",
     },
 
     CONVERSATIONS: {
         CREATE: (projectId: number) =>
-            `/projects/${projectId}/conversations`,
+            `/conversations/projects/${projectId}`,
         DETAILS: (id: number) =>
             `/conversations/${id}`,
         MESSAGE: (id: number) =>
-            `/conversations/${id}/messages`,
+            `/conversations/${id}/chat`,
     },
 
     JOBS: {

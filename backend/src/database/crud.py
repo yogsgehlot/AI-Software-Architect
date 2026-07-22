@@ -1,24 +1,10 @@
 from sqlalchemy.orm import Session
 from src.database.models import Project
 from src.database.models import User
+from src.database.models import GenerationJob
 from sqlalchemy import desc
 from src.database.models import (Conversation,Message)
 from datetime import datetime, UTC
-class ConversationCRUD:
-
-    @staticmethod
-    def create(
-        db: Session,
-        conversation: Conversation
-    ):
-
-        db.add(conversation)
-
-        db.commit()
-
-        db.refresh(conversation)
-
-        return conversation
 class ProjectCRUD:
     @staticmethod
     def create(db: Session,project: Project):
@@ -65,7 +51,7 @@ class ProjectCRUD:
         if project is None:
             return None
 
-        project.generation_status = status
+        project.status = status
         db.commit()
         db.refresh(project)
         return project
@@ -77,11 +63,6 @@ class ProjectCRUD:
     @staticmethod
     def search_count(db: Session,keyword: str):
         return (db.query(Project).filter(Project.is_active == True,Project.name.ilike(f"%{keyword}%")).count())
-    
-
-from src.database.models import User
-
-
 class UserCRUD:
     @staticmethod
     def create(db,user):

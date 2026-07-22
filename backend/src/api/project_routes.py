@@ -29,10 +29,30 @@ def get_projects(
 
     return {
         "success": True,
-        "page": page,
-        "limit": limit,
-        "total": total,
-        "projects": projects
+        "message": "Projects list retrieved successfully",
+        "data": {
+            "page": page,
+            "limit": limit,
+            "total": total,
+            "projects": projects
+        }
+    }
+
+@router.get("/stats")
+def get_project_stats(db: Session = Depends(get_db)):
+    from src.database.models import Conversation, GenerationJob
+    project_count = db.query(Project).filter(Project.is_active == True).count()
+    conversation_count = db.query(Conversation).count()
+    job_count = db.query(GenerationJob).count()
+    return {
+        "success": True,
+        "message": "Project stats retrieved successfully",
+        "data": {
+            "projects": project_count,
+            "conversations": conversation_count,
+            "jobs": job_count,
+            "reports": project_count
+        }
     }
     
 @router.get("/{project_id}")
@@ -41,7 +61,11 @@ def get_project(project_id: int,db: Session = Depends(get_db)):
     if project is None:
         raise HTTPException(status_code=404,detail="Project not found.")
 
-    return {"success": True,"project": project}
+    return {
+        "success": True,
+        "message": "Project details retrieved successfully",
+        "data": {"project": project}
+    }
 
 
 @router.put("/{project_id}")
@@ -58,7 +82,11 @@ def update_project(project_id: int,request: UpdateProjectRequest,db: Session = D
 
     updated = ProjectCRUD.update(db,project)
 
-    return {"success": True,"project": updated}
+    return {
+        "success": True,
+        "message": "Project updated successfully",
+        "data": {"project": updated}
+    }
         
 @router.delete("/{project_id}")
 def delete_project(project_id: int,db: Session = Depends(get_db)):
@@ -67,7 +95,11 @@ def delete_project(project_id: int,db: Session = Depends(get_db)):
     if project is None:
         raise HTTPException(status_code=404,detail="Project not found.")
 
-    return {"success": True,"message": "Project deleted."}
+    return {
+        "success": True,
+        "message": "Project deleted successfully",
+        "data": None
+    }
 
 @router.get("/{project_id}/download/report")
 def download_report(project_id: int,current_user=Depends(get_current_user),db: Session = Depends(get_db)):

@@ -12,7 +12,7 @@ export default function ProjectCard({ project }: { project: any }) {
             </CardHeader>
             <CardContent className="space-y-4">
                 <p className="line-clamp-3">{project.requirement}</p>
-                <Badge>{project.generation_status}</Badge>
+                <Badge>{project.status ?? project.generation_status}</Badge>
                 <div>
                     <Link href={`/projects/${project.id}`}>
                         <Button>Open Project</Button>

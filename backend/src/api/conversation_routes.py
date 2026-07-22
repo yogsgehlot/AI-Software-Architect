@@ -20,8 +20,11 @@ def create_conversation(project_id: int,current_user=Depends(get_current_user),d
 
     return {
         "success": True,
-        "conversation_id": conversation.id,
-        "title": conversation.title
+        "message": "Conversation created successfully",
+        "data": {
+            "conversation_id": conversation.id,
+            "title": conversation.title
+        }
     }
     
 @router.get("/projects/{project_id}")
@@ -30,8 +33,11 @@ def get_project_conversations(project_id: int,current_user=Depends(get_current_u
 
     return {
         "success": True,
-        "count": len(conversations),
-        "conversations": conversations
+        "message": "Conversations list retrieved successfully",
+        "data": {
+            "count": len(conversations),
+            "conversations": conversations
+        }
     }
 
 @router.get("/{conversation_id}")
@@ -41,7 +47,13 @@ def get_conversation(conversation_id: int,current_user=Depends(get_current_user)
     if conversation is None:
         raise HTTPException(status_code=404,detail="Conversation not found.")
 
-    return conversation
+    return {
+        "success": True,
+        "message": "Conversation details retrieved successfully",
+        "data": {
+            "conversation": conversation
+        }
+    }
 
 @router.delete("/{conversation_id}")
 def delete_conversation(conversation_id: int,current_user=Depends(get_current_user),db: Session = Depends(get_db)):
@@ -52,7 +64,8 @@ def delete_conversation(conversation_id: int,current_user=Depends(get_current_us
 
     return {
         "success": True,
-        "message": "Conversation deleted."
+        "message": "Conversation deleted successfully",
+        "data": None
     }
 
 @router.post("/{conversation_id}/chat")
@@ -62,8 +75,11 @@ def chat(conversation_id: int,request: MessageRequest,current_user=Depends(get_c
 
     return {
         "success": True,
-        "conversation_id": result["conversation_id"],
-        "response": result["response"]
+        "message": "Chat response generated successfully",
+        "data": {
+            "conversation_id": result["conversation_id"],
+            "response": result["response"]
+        }
     }
     
 @router.get("/{conversation_id}/messages")
@@ -72,8 +88,11 @@ def get_messages(conversation_id: int,current_user=Depends(get_current_user),db:
 
     return {
         "success": True,
-        "count": len(messages),
-        "messages": messages
+        "message": "Messages retrieved successfully",
+        "data": {
+            "count": len(messages),
+            "messages": messages
+        }
     }
 
 

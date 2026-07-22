@@ -13,21 +13,30 @@ def get_job(job_id: int,current_user=Depends(get_current_user),db: Session = Dep
         raise HTTPException(status_code=404,detail="Job not found.")
 
     return {
-        "id": job.id,
-        "status": job.status,
-        "progress": job.progress,
-        "current_step": job.current_step,
-        "started_at": job.started_at,
-        "completed_at": job.completed_at,
-        "error": job.error
+        "success": True,
+        "message": "Job status retrieved successfully",
+        "data": {
+            "id": job.id,
+            "status": job.status,
+            "progress": job.progress,
+            "current_step": job.current_step,
+            "project_id": job.project_id,
+            "started_at": str(job.started_at) if job.started_at else None,
+            "completed_at": str(job.completed_at) if job.completed_at else None,
+            "error_message": job.error
+        }
     }
 
 @router.get("")
 def list_jobs(current_user=Depends(get_current_user),db: Session = Depends(get_db)):
     jobs = JobService.list(db)
     return {
-        "count": len(jobs),
-        "jobs": jobs
+        "success": True,
+        "message": "Jobs list retrieved successfully",
+        "data": {
+            "count": len(jobs),
+            "jobs": jobs
+        }
     }
     
 @router.delete("/{job_id}")
@@ -37,6 +46,7 @@ def delete_job(job_id: int,current_user=Depends(get_current_user),db: Session = 
         raise HTTPException(status_code=404,detail="Job not found.")
     return {
         "success": True,
-        "message": "Job deleted."
+        "message": "Job deleted successfully.",
+        "data": None
     }
     

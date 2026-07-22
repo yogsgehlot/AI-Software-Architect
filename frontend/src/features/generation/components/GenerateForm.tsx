@@ -8,7 +8,7 @@ import GenerationError from "./GenerationError";
 
 export default function GenerateForm() {
     const [requirement, setRequirement] = useState("");
-    const { generate, loading, error } = useGenerateProject();
+    const { generate, loading, error, progress, step } = useGenerateProject();
 
     return (
         <div className="space-y-6">
@@ -32,7 +32,7 @@ export default function GenerateForm() {
             <GenerationError message={error} />
             {
                 loading &&
-                <GenerationProgress />
+                <GenerationProgress progress={progress} step={step} />
             }
 
             <div className="flex justify-end">

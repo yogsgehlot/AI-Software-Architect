@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function QuickActions() {
     return (
@@ -9,9 +10,21 @@ export default function QuickActions() {
             </CardHeader>
 
             <CardContent className="space-y-3">
-                <Button className="w-full">+ Create Project</Button>
-                <Button variant="outline" className="w-full">AI Conversation</Button>
-                <Button variant="outline" className="w-full">Download Reports</Button>
+                <Link href="/generate" className="block w-full">
+                    <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium">
+                        + Create Project
+                    </Button>
+                </Link>
+                <Link href="/projects" className="block w-full">
+                    <Button variant="outline" className="w-full hover:bg-secondary/40">
+                        AI Conversation
+                    </Button>
+                </Link>
+                <Link href="/projects" className="block w-full">
+                    <Button variant="outline" className="w-full hover:bg-secondary/40">
+                        Download Reports
+                    </Button>
+                </Link>
             </CardContent>
         </Card>
     );

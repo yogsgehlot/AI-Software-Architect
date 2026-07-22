@@ -9,7 +9,7 @@ export async function generateProject(requirement: string) {
         }
     );
 
-    return response.data;
+    return response.data.data;
 }
 
 export async function getProjects(page = 1, search = "") {
@@ -23,12 +23,19 @@ export async function getProjects(page = 1, search = "") {
         }
     );
 
-    return response.data;
+    return response.data.data;
 }
 
 export async function getProject(id: number) {
     const response = await api.get(
         ENDPOINTS.PROJECTS.DETAILS(id)
     );
-    return response.data.project;
+    return response.data.data.project;
+}
+
+export async function getProjectStats() {
+    const response = await api.get(
+        ENDPOINTS.PROJECTS.STATS
+    );
+    return response.data.data;
 }

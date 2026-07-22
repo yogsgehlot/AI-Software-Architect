@@ -93,7 +93,17 @@ blueprint = CodeGenerationBlueprint(
 
         )
 
-    ]
+    ],
+
+    dependencies=[],
+
+    environment_variables=[],
+
+    external_services=[],
+
+    folder_structure=[],
+
+    build_commands=[]
 
 )
 

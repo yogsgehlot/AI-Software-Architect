@@ -149,12 +149,12 @@ def engineering_plan_node(state: ArchitectState):
     return {"engineering_plan": result}
 
 def code_generation_node(state: ArchitectState):
+    agent = CodeGenerationAgent()
+    result = (agent.generate(state["architecture_design"],state["database_design"],state["api_design"],state["engineering_plan"]))
     print("=" * 80)
     print("CODE GENERATION BLUEPRINT")
     print("=" * 80)
     print(result.model_dump_json(indent=2))
-    agent = CodeGenerationAgent()
-    result = (agent.generate_blueprint(state["architecture_design"],state["database_design"],state["api_design"],state["engineering_plan"]))
     generator = ProjectGenerator()
     project_path = generator.generate(result)
     markdown_path = ExportService.save_markdown(result.model_dump_json(indent=4),result.project_name)

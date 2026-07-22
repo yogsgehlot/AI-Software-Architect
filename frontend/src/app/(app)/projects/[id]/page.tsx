@@ -23,8 +23,9 @@ export default function ProjectPage() {
         <div className="space-y-8">
 
             <ProjectHeader
+                projectId={id}
                 name={project.name}
-                status={project.generation_status}
+                status={project.status ?? project.generation_status}
             />
 
             <ProjectTabs project={project} />

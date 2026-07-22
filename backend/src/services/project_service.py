@@ -50,12 +50,12 @@ class ProjectService:
                 diagram_path=workflow_result.get("diagram_path"),
                 project_path=workflow_result.get("generated_project_path"),
                 zip_path=workflow_result.get("generated_zip_path"),
-                generation_status="COMPLETED"
+                status="COMPLETED"
             )
             return ProjectCRUD.create(db,project)
             
         except Exception as e:
-            project = Project(name="Generation Failed",requirement=requirement,generation_status="FAILED")
+            project = Project(name="Generation Failed",requirement=requirement,status="FAILED")
             ProjectCRUD.create(db,project)
             raise e
             

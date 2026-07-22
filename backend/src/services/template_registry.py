@@ -29,7 +29,18 @@ class TemplateRegistry:
 
     @classmethod
     def get_framework(cls,framework_name):
-        return cls.FRAMEWORKS.get(framework_name)
+        if not framework_name:
+            return None
+        name_lower = framework_name.lower().strip()
+        # Direct lookup first
+        framework = cls.FRAMEWORKS.get(framework_name)
+        if framework:
+            return framework
+        # Case-insensitive lookup
+        for key in cls.FRAMEWORKS:
+            if key.lower() == name_lower:
+                return cls.FRAMEWORKS[key]
+        return None
 
     @classmethod
     def supported_frameworks(cls):

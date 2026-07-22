@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, BackgroundTasks
 from src.models.request_models import (RequirementRequest)
 from src.agents.requirement_agent import (RequirementAgent)
 from src.agents.architecture_agent import (ArchitectureAgent)
@@ -6,7 +6,7 @@ from src.workflows.architect_graph import (graph)
 from pydantic import BaseModel
 from src.services.export_service import (ExportService)
 from sqlalchemy.orm import Session
-from src.database.database import get_db
+from src.database.database import get_db, SessionLocal
 from src.services.project_service import (ProjectService)
 
 router = APIRouter()
@@ -26,41 +26,47 @@ from src.database.database import get_db
 from src.services.project_service import ProjectService
 from src.services.job_service import JobService
 from src.workflows.architect_graph import graph
+from src.database.models import GenerationJob
 
 
-@router.post("/generate-system")
-def generate_system(request: ArchitectRequest,db: Session = Depends(get_db)):
-    job = JobService.start(db)
+def _run_generation(job_id: int, requirement: str):
+    """Background task: runs the full AI pipeline and saves the project."""
+    db = SessionLocal()
     try:
-        JobService.update(db=db,job=job,progress=5,step="Initializing AI Workflow")
-        result = graph.invoke({"requirement": request.requirement,"architecture_revision_count": 0})
-        JobService.update(db=db,job=job,progress=90,step="Saving Generated Project")
-        project = ProjectService.save_generation(db,request.requirement,result)
+        job = db.query(GenerationJob).filter(GenerationJob.id == job_id).first()
+        JobService.update(db=db, job=job, progress=10, step="Analyzing Requirements")
+        result = graph.invoke({"requirement": requirement, "architecture_revision_count": 0})
+        JobService.update(db=db, job=job, progress=90, step="Saving Generated Project")
+        project = ProjectService.save_generation(db, requirement, result)
         job.project_id = project.id
         db.commit()
         db.refresh(job)
-        JobService.complete(db,job)
-        return {
-            "success": True,
-            "job_id": job.id,
-            "project_id": project.id,
-            "project_name": project.name,
-            "generation_status": project.generation_status,
-            "requirement_analysis": result.get("requirement_analysis"),
-            "architecture": result.get("architecture_design"),
-            "database": result.get("database_design"),
-            "api_contracts": result.get("api_design"),
-            "engineering_plan": result.get("engineering_plan"),
-            "roadmap": result.get("roadmap_design"),
-            "cost_estimation": result.get("cost_estimation"),
-            "diagram": result.get("diagram_path"),
-            "report": result.get("report"),
-            "downloads": {"project": result.get("generated_project_path"),"zip": result.get("generated_zip_path")
-            }
-        }
+        JobService.complete(db, job)
     except Exception as e:
-        JobService.fail(db,job,str(e))
-        raise HTTPException(status_code=500,detail=str(e))
+        import traceback
+        traceback.print_exc()
+        try:
+            job = db.query(GenerationJob).filter(GenerationJob.id == job_id).first()
+            if job:
+                JobService.fail(db, job, str(e))
+        except Exception:
+            pass
+    finally:
+        db.close()
+
+
+@router.post("/generate-system")
+def generate_system(request: ArchitectRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    job = JobService.start(db)
+    background_tasks.add_task(_run_generation, job.id, request.requirement)
+    return {
+        "success": True,
+        "message": "Generation started. Poll /jobs/{job_id} for progress.",
+        "data": {
+            "job_id": job.id,
+            "status": "processing"
+        }
+    }
 
 @router.post("/generate-report")
 def generate_report(request: ArchitectRequest):
@@ -71,11 +77,14 @@ def generate_report(request: ArchitectRequest):
     docx = ExportService.save_docx(report,"architecture_report")
     return {
         "success": True,
-        "report": report,
-        "downloads": {
-            "markdown": str(markdown),
-            "pdf": str(pdf),
-            "docx": str(docx)
+        "message": "Report generated successfully.",
+        "data": {
+            "report": report,
+            "downloads": {
+                "markdown": str(markdown),
+                "pdf": str(pdf),
+                "docx": str(docx)
+            }
         }
     }
         

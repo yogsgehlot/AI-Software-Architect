@@ -10,7 +10,7 @@ export async function login(email: string, password: string) {
         }
     );
 
-    return response.data;
+    return response.data.data;
 }
 
 export async function register(data: { full_name: string; email: string; password: string; }) {
@@ -19,7 +19,7 @@ export async function register(data: { full_name: string; email: string; passwor
         data
     );
 
-    return response.data;
+    return response.data.data;
 }
 
 export async function getProfile() {
@@ -27,5 +27,5 @@ export async function getProfile() {
         ENDPOINTS.AUTH.PROFILE
     );
 
-    return response.data;
+    return response.data.data;
 }
