@@ -54,8 +54,8 @@ Sifting through engineering manuals, designing database schemas, modeling REST A
          └───────────────────┼───────────────────┘
                              │
                              ▼
-                      Llama 3.3 70B
-                             ▲
+                      Local LLM / Cloud NIM
+                              ▲
                              │ (Semantic Context)
                       FAISS RAG Engine
                              ▲
@@ -113,7 +113,8 @@ AI-Software-Architect/
 * SQLAlchemy (SQLite / PostgreSQL)
 
 ### Generative AI & Orchestration
-* Llama 3.3 70B Instruct (via NVIDIA NIM API)
+* Local LLMs via **Ollama** (recommended: `llama3.2` 3B or `qwen2.5-coder:3b` for fast execution)
+* Cloud LLMs via **NVIDIA NIM API** (Llama 3.3 70B Instruct)
 * LangGraph (State machine workflows)
 * LangChain & Pydantic (Structured output generation)
 
@@ -128,7 +129,7 @@ AI-Software-Architect/
 ### Prerequisites
 * **Python 3.12+**
 * **Node.js 18+** & npm
-* An **NVIDIA NIM API Key** (Get yours from [NVIDIA Build](https://build.nvidia.com/))
+* **Ollama** (for local model execution) OR an **NVIDIA NIM API Key** (for cloud execution)
 
 ---
 
@@ -154,7 +155,15 @@ AI-Software-Architect/
    ```
 4. Create a `.env` file inside the root directory of the workspace:
    ```env
+   # Choose LLM Provider: 'ollama' or 'nvidia'
+   LLM_PROVIDER=ollama
+   OLLAMA_BASE_URL=http://localhost:11434/v1
+   LLM_MODEL=llama3.2
+
+   # NVIDIA NIM API Key (needed if LLM_PROVIDER=nvidia)
    NVIDIA_API_KEY=your_nvidia_api_key_here
+
+   # Security Settings
    JWT_SECRET_KEY=YogeshGehlot_AI_Software_Architect
    JWT_ALGORITHM=HS256
    JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
